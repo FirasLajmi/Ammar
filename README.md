@@ -1,13 +1,21 @@
-# AMMARS — عمار تك برو (الكويت) | الإصدار الرابع (سهل الاستخدام لكبار السن + لوحة إدارة متكاملة)
+# AMMARS — Ammar Tech Pro (v10: permanent saving + personal logins)
 
-## أبرز الإصلاحات والتحسينات الجديدة (v4):
-1. **إصلاح كامل لتبويبات لوحة التحكم (`سجل الحجوزات` و`التقييمات والفريق`)**:
-   - إصلاح تعارض CSS `[hidden]` الذي كان يترك الأزرار ظاهرة دون استجابة عند دخول الخبراء.
-   - تفعيل تبويب **سجل الحجوزات** وتبويب **التقييمات والفريق** لكل من المدير العام (عرض شامل) والخبراء (عرض حجوزات وتقييمات كل خبير).
-   - إصلاح مشكلة مسح نص الرد أثناء الكتابة في صندوق المحادثات المباشرة عند التحديث التلقائي.
-   - إضافة أزرار دخول سريع بضغطة واحدة، بحث في الحجوزات، انتقال مباشر من الحجز إلى المحادثة، وتحديث حالة توفر الخبير لحظياً.
-2. **تصميم مخصص ومريح جداً لكبار السن (Senior-Friendly Accessibility)**:
-   - **شريط الراحة وسهولة القراءة في أعلى كل صفحة**: تكبير الخط بـ 3 مستويات (`عادي` / `كبير` / `كبير جداً`)، وضع **التباين العالي** لوضوح فائق، **الوضع المبسّط** ببطاقات كبيرة ولغة عربية واضحة بعيداً عن المصطلحات المعقدة، وزر **الاستماع الصوتي (`🔊 استمع`)** لقراءة المحتوى بالعربية.
-   - **اختر مشكلتك بضغطة زر**: بطاقات كبيرة واضحة للمشاكل الشائعة في المنزل (ضعف الإنترنت، كاميرات المراقبة، بطء الكمبيوتر، شبكة مكتب) تفتح الحجز أو المحادثة مباشرة.
-   - **معالج حجز من 3 خطوات كبيرة وبسيطة**: اختيار الخدمة ← اختيار المحافظة/المنطقة في الكويت ← الاسم ورقم الهاتف فقط.
-   - **محادثة مباشرة مطوّرة**: أسئلة جاهزة بضغطة زر، إملاء صوتي بالعربية (`🎤`)، وزر استماع لرد الخبير (`🔊`).
+## Run
+    node server.js        (Node 18+, nothing to install)
+    open http://localhost:3000
+
+Everything (chats, bookings, reviews, profiles, photos) is saved in `data/db.json`.
+It survives refresh, closing the browser and restarting the server. Back up that one file to back up the whole site.
+
+## Logins (admin.html): type the name + password
+| Name         | Password       | Access                                      |
+|--------------|----------------|---------------------------------------------|
+| Bilel Ammar  | Bilel@2026     | Full admin (everything) + his own profile   |
+| Hamdi Ammar  | Hamdi@2026     | His own chats, bookings and profile         |
+| Iskander     | Iskander@2026  | His own chats, bookings and profile         |
+
+Arabic names work too. Change your password inside the dashboard: Profile tab, "تغيير كلمة مروري".
+To add or rename accounts, edit the `accounts` list at the top of `server.js` (delete `data/db.json` first if the file already exists).
+
+## Without the server
+Opening index.html directly still works, but data then stays only in that one browser (old behaviour).

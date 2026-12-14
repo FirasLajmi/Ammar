@@ -92,7 +92,7 @@ function initLiveChatWidget() {
 
   document.getElementById("lcEditProfileBtn").addEventListener("click", () => {
     const prof = getClientProfile();
-    localStorage.removeItem(STORAGE_KEYS.CLIENT_PROFILE);
+    safeRemoveStorage(STORAGE_KEYS.CLIENT_PROFILE);
     renderLiveChatUI();
     if (prof) {
       document.getElementById("lcClientName").value = prof.name || "";

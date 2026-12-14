@@ -270,7 +270,7 @@ function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
-function safeGetStorage(key) {
+function localGet(key) {
   try {
     const val = window.localStorage.getItem(key);
     if (val !== null) return val;
@@ -280,7 +280,7 @@ function safeGetStorage(key) {
   return Object.prototype.hasOwnProperty.call(MEMORY_STORE, key) ? MEMORY_STORE[key] : null;
 }
 
-function safeSetStorage(key, value) {
+function localSet(key, value) {
   const serialized = JSON.stringify(value);
   MEMORY_STORE[key] = serialized;
   try {
@@ -290,6 +290,84 @@ function safeSetStorage(key, value) {
     console.warn("Using memory fallback for storage:", err);
     return true;
   }
+}
+
+
+/* ---------- Server-backed persistence (shared across refreshes, devices and people) ---------- */
+const SHARED_KEYS = [STORAGE_KEYS.EXPERTS, STORAGE_KEYS.THREADS, STORAGE_KEYS.BOOKINGS, STORAGE_KEYS.REVIEWS];
+const REMOTE = { on: false, rev: 0, pending: {} };
+const CACHE = {};
+
+function authHeaders() {
+  try {
+    const s = JSON.parse(localGet(STORAGE_KEYS.SESSION) || "null");
+    return s && s.token ? { Authorization: "Bearer " + s.token } : {};
+  } catch { return {}; }
+}
+
+(function bootRemote() {
+  if (location.protocol === "file:") return;
+  try {
+    const x = new XMLHttpRequest();
+    x.open("GET", "/api/db", false);
+    x.send();
+    if (x.status === 200) {
+      const d = JSON.parse(x.responseText);
+      Object.assign(CACHE, d.kv);
+      REMOTE.rev = d.rev;
+      REMOTE.on = true;
+    }
+  } catch (err) { /* no server: fall back to browser storage */ }
+})();
+
+function pushRemote(key) {
+  REMOTE.pending[key] = (REMOTE.pending[key] || 0) + 1;
+  fetch("/api/db/" + key, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()), body: CACHE[key] })
+    .then((r) => {
+      if (r.status === 401 && key === STORAGE_KEYS.EXPERTS) {
+        alert("انتهت الجلسة، يرجى تسجيل الدخول من جديد.");
+        clearSession();
+        location.reload();
+      }
+      return r.ok ? r.json() : null;
+    })
+    .then((res) => { if (res && REMOTE.pending[key] === 1) CACHE[key] = res.value; })
+    .catch(() => {})
+    .finally(() => { REMOTE.pending[key]--; });
+}
+
+function deleteRemoteItem(key, id) {
+  if (!REMOTE.on) return;
+  fetch("/api/delete", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()), body: JSON.stringify({ key, id }) }).catch(() => {});
+}
+
+function safeGetStorage(key) {
+  if (REMOTE.on && SHARED_KEYS.includes(key)) return Object.prototype.hasOwnProperty.call(CACHE, key) ? CACHE[key] : null;
+  return localGet(key);
+}
+
+function safeSetStorage(key, value) {
+  if (REMOTE.on && SHARED_KEYS.includes(key)) {
+    CACHE[key] = JSON.stringify(value);
+    pushRemote(key);
+    return true;
+  }
+  return localSet(key, value);
+}
+
+if (REMOTE.on) {
+  setInterval(async () => {
+    try {
+      const d = await (await fetch("/api/db?rev=" + REMOTE.rev, { cache: "no-store" })).json();
+      if (d.same) return;
+      REMOTE.rev = d.rev;
+      SHARED_KEYS.forEach((k) => {
+        if (REMOTE.pending[k] || d.kv[k] === undefined || d.kv[k] === CACHE[k]) return;
+        CACHE[k] = d.kv[k];
+        window.dispatchEvent(new StorageEvent("storage", { key: k }));
+      });
+    } catch (err) { /* offline: try again next tick */ }
+  }, 2000);
 }
 
 function safeRemoveStorage(key) {
@@ -391,6 +469,16 @@ function clearSession() {
 }
 
 function resetKuwaitDemoData() {
+  if (REMOTE.on) {
+    const x = new XMLHttpRequest();
+    x.open("POST", "/api/reset", false);
+    Object.entries(authHeaders()).forEach(([h, v]) => x.setRequestHeader(h, v));
+    x.send();
+    if (x.status !== 200) { alert("الاستعادة متاحة للمدير العام فقط."); return; }
+    clearSession();
+    location.reload();
+    return;
+  }
   safeSetStorage(STORAGE_KEYS.EXPERTS, DEFAULT_EXPERTS);
   safeSetStorage(STORAGE_KEYS.THREADS, DEFAULT_THREADS);
   safeSetStorage(STORAGE_KEYS.BOOKINGS, DEFAULT_BOOKINGS);

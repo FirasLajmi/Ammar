@@ -16,11 +16,11 @@ function getActiveRole() {
   return s && s.authenticated ? s.role : null;
 }
 
-function quickLoginAs(role) {
-  setSession({ authenticated: true, role });
-  lastInboxSignature = "";
-  renderAuthState();
-}
+const LOCAL_ACCOUNTS = [
+  { name: "Bilel Ammar", aliases: ["bilel ammar", "bilel", "بلال عمار", "بلال"], role: "admin", expertId: "bilel", pass: "Bilel@2026" },
+  { name: "Hamdi Ammar", aliases: ["hamdi ammar", "hamdi", "حمدي عمار", "حمدي"], role: "expert", expertId: "hamdi", pass: "Hamdi@2026" },
+  { name: "Iskander", aliases: ["iskander", "إسكندر", "اسكندر"], role: "expert", expertId: "iskander", pass: "Iskander@2026" }
+];
 
 function renderAuthState() {
   const role = getActiveRole();
@@ -56,9 +56,12 @@ function renderAuthState() {
   const experts = getExperts();
   const matchedExp = experts.find((e) => e.id === role);
   if (badge) {
-    badge.textContent = matchedExp ? `حساب الخبير: ${matchedExp.name}` : "المدير العام (صلاحية كاملة)";
+    const sess = getSession();
+    badge.textContent = role === "admin" ? `المدير العام (صلاحية كاملة) — ${(sess && sess.name) || ""}` : `حساب الخبير: ${matchedExp ? matchedExp.name : role}`;
   }
 
+  const resetBtnEl = document.getElementById("resetDemoBtn");
+  if (resetBtnEl) resetBtnEl.hidden = role !== "admin";
   updateTabVisibility(role);
   renderAdminAll(role);
 }
@@ -305,6 +308,7 @@ function deleteInboxThread(threadId) {
   if (!confirm("حذف هذه المحادثة نهائياً؟")) return;
   const threads = getThreads().filter((t) => t.id !== threadId);
   saveThreads(threads);
+  deleteRemoteItem(STORAGE_KEYS.THREADS, threadId);
   selectedThreadId = null;
   lastInboxSignature = "";
   renderAdminAll(getActiveRole());
@@ -352,7 +356,7 @@ function renderProfileEditorPanel(role, feedbackMsg = "") {
     const editableList = role === "admin" ? experts : experts.filter((e) => e.id === role);
     const selectedId =
       role === "admin"
-        ? document.getElementById("adminTargetExpertSelect")?.value || editableList[0]?.id
+        ? document.getElementById("adminTargetExpertSelect")?.value || (getSession() || {}).expertId || editableList[0]?.id
         : editableList[0]?.id;
 
     const exp = experts.find((e) => e.id === selectedId) || editableList[0];
@@ -724,6 +728,7 @@ function updateBookingStatus(bookingId, status) {
 function deleteBookingRecord(bookingId) {
   if (!confirm("حذف هذا الحجز نهائياً؟")) return;
   saveBookings(getBookings().filter((b) => b.id !== bookingId));
+  deleteRemoteItem(STORAGE_KEYS.BOOKINGS, bookingId);
   const role = getActiveRole();
   renderAdminKPIs(role);
   renderBookingsPanel(role);
@@ -824,11 +829,11 @@ function toggleExpertAvailability(expertId) {
 function deleteReviewItem(revId) {
   if (!confirm("حذف هذا التقييم؟")) return;
   saveReviews(getReviews().filter((r) => r.id !== revId));
+  deleteRemoteItem(STORAGE_KEYS.REVIEWS, revId);
   renderAdminAll(getActiveRole());
 }
 
 // Expose handlers globally for inline onclick attributes
-window.quickLoginAs = quickLoginAs;
 window.switchAdminTab = switchAdminTab;
 window.selectInboxThread = selectInboxThread;
 window.fillAdminQuickReply = fillAdminQuickReply;
@@ -856,20 +861,47 @@ function initAdminConsole() {
 
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const name = document.getElementById("loginName").value;
       const pass = document.getElementById("loginPassword").value;
-      const role = document.getElementById("loginRole").value;
       const err = document.getElementById("loginError");
+      const fail = (msg) => { if (err) err.textContent = msg; };
+      let session = null;
 
-      if (pass !== "ammar123") {
-        if (err) err.textContent = "كلمة المرور غير صحيحة. كلمة المرور الافتراضية هي: ammar123";
-        return;
+      if (REMOTE.on) {
+        try {
+          const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, password: pass }) });
+          const d = await r.json();
+          if (!r.ok) return fail(d.error || "تعذّر تسجيل الدخول.");
+          session = { authenticated: true, role: d.role === "admin" ? "admin" : d.expertId, expertId: d.expertId, name: d.displayName, token: d.token };
+        } catch { return fail("تعذّر الاتصال بالخادم."); }
+      } else {
+        // Offline/file mode only (no server): same names, checked in the browser.
+        const n = name.trim().toLowerCase().replace(/\s+/g, " ");
+        const acc = LOCAL_ACCOUNTS.find((a) => a.aliases.includes(n) && a.pass === pass);
+        if (!acc) return fail("الاسم أو كلمة المرور غير صحيحة.");
+        session = { authenticated: true, role: acc.role === "admin" ? "admin" : acc.expertId, expertId: acc.expertId, name: acc.name };
       }
 
-      if (err) err.textContent = "";
+      fail("");
       document.getElementById("loginPassword").value = "";
-      quickLoginAs(role);
+      setSession(session);
+      lastInboxSignature = "";
+      renderAuthState();
+    });
+  }
+
+  const passwordForm = document.getElementById("passwordForm");
+  if (passwordForm) {
+    passwordForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("pwFeedback");
+      if (!REMOTE.on) { fb.textContent = "تغيير كلمة المرور يتطلب تشغيل الخادم (node server.js)."; return; }
+      const r = await fetch("/api/password", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()), body: JSON.stringify({ oldPassword: document.getElementById("pwOld").value, newPassword: document.getElementById("pwNew").value }) });
+      const d = await r.json();
+      fb.textContent = r.ok ? "✅ تم تغيير كلمة المرور." : d.error;
+      if (r.ok) passwordForm.reset();
     });
   }
 
@@ -953,7 +985,7 @@ function initAdminConsole() {
 
   window.addEventListener("storage", () => {
     const role = getActiveRole();
-    if (role) renderAdminAll(role);
+    if (role && currentAdminTab !== "profile") renderAdminAll(role);
   });
 
   setInterval(() => {

@@ -43,27 +43,12 @@
           </div>
         </div>
 
-        <div class="sub-panel" style="margin-bottom:1.1rem;">
-          <strong style="display:block;margin-bottom:0.35rem;">⚡ دخول سريع بضغطة واحدة:</strong>
-          <div class="quick-login-grid">
-            <button type="button" class="btn btn-primary btn-sm" onclick="quickLoginAs('admin')">👑 المدير العام</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="quickLoginAs('hamdi')">👨‍🔧 حمدي عمار</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="quickLoginAs('bilel')">👨‍💻 بلال عمار</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="quickLoginAs('iskander')">🖥️ إسكندر</button>
-          </div>
-        </div>
-
         <form id="loginForm">
-          <label class="field-label" for="loginRole">أو اختر الحساب يدوياً</label>
-          <select id="loginRole">
-            <option value="admin">المدير العام (صلاحية كاملة)</option>
-            <option value="hamdi">حمدي عمار — فني المسابح</option>
-            <option value="bilel">بلال عمار — فني التكييف</option>
-            <option value="iskander">إسكندر — فني الغسالات</option>
-          </select>
+          <label class="field-label" for="loginName">الاسم</label>
+          <input type="text" id="loginName" placeholder="Bilel Ammar" autocomplete="username" required />
 
-          <label class="field-label" for="loginPassword">كلمة المرور (الافتراضية: ammar123)</label>
-          <input type="password" id="loginPassword" placeholder="ammar123" required />
+          <label class="field-label" for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required />
 
           <button type="submit" class="btn btn-accent full-width" style="margin-top:1rem;">دخول إلى لوحة التحكم</button>
           <div id="loginError" style="color:#b91c1c;font-weight:800;margin-top:0.65rem;font-size:0.94rem;"></div>
@@ -106,6 +91,13 @@
         <!-- Tab 2: Profile & Portfolio -->
         <div id="panel-profile" class="panel" data-tab-panel="profile" hidden>
           <div id="profileEditorContainer"></div>
+          <form id="passwordForm" class="sub-panel" style="margin-top:1.25rem;max-width:520px;">
+            <h3 style="margin:0 0 0.5rem;">🔒 تغيير كلمة مروري</h3>
+            <input type="password" id="pwOld" placeholder="كلمة المرور الحالية" autocomplete="current-password" required />
+            <input type="password" id="pwNew" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" autocomplete="new-password" required style="margin-top:0.5rem;" />
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top:0.7rem;">تغيير كلمة المرور</button>
+            <div id="pwFeedback" class="feedback"></div>
+          </form>
         </div>
 
         <!-- Tab 3: Bookings -->
