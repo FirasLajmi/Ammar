@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف الخبير وأعماله — AMMARS الكويت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span>ملف الخبير المعتمد — دولة الكويت</span>
+    <span>•</span>
+    <a href="index.html">← العودة إلى الرئيسية</a>
+    <span>•</span>
+    <a href="admin.html">لوحة الإدارة</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.svg" alt="AMMARS Logo" class="brand-logo-img" />
+        <div>
+          <span class="brand-title">AMMARS</span>
+          <span class="brand-sub">عمار تك برو • الكويت</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="expert.html?id=hamdi">حمدي عمار</a>
+        <a href="expert.html?id=bilel">بلال عمار</a>
+        <a href="expert.html?id=iskander">إسكندر</a>
+        <a href="admin.html" class="nav-pill">الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="display:flex;flex-direction:column;gap:2rem;">
+      <div id="expertProfileView"></div>
+
+      <section>
+        <h2 style="margin:0 0 1rem;">معرض الأعمال الميدانية (قبل / وبعد)</h2>
+        <div id="expertWorksView" class="grid-2"></div>
+      </section>
+
+      <section>
+        <h2 style="margin:0 0 1rem;">تقييمات العملاء لهذا الخبير</h2>
+        <div id="expertReviewsView" class="grid-2"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Direct Expert Booking Modal -->
+  <div class="modal-backdrop" id="expertBookingModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="margin:0;">📅 حجز موعد زيارة مع الخبير</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeExpertBookingModal()">✕ إغلاق</button>
+      </div>
+      <form id="expertBookingForm">
+        <label class="field-label" for="expBookName">الاسم الكريم</label>
+        <input type="text" id="expBookName" required placeholder="مثال: بو فهد" />
+
+        <label class="field-label" for="expBookPhone">رقم الهاتف (الكويت)</label>
+        <input type="tel" id="expBookPhone" required placeholder="مثال: 99887766" />
+
+        <label class="field-label" for="expBookArea">المنطقة</label>
+        <input type="text" id="expBookArea" required placeholder="مثال: السالمية / حولي" />
+
+        <label class="field-label" for="expBookService">المشكلة أو الخدمة المطلوبة</label>
+        <input type="text" id="expBookService" required placeholder="مثال: تقوية الواي فاي / صيانة" />
+
+        <button type="submit" class="btn btn-accent btn-lg full-width" style="margin-top:1rem;">✓ تأكيد طلب الحجز</button>
+        <div id="expBookingFeedback" class="feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>AMMARS — عمار تك برو (الكويت)</strong>
+      <a href="index.html" class="btn btn-ghost btn-sm">العودة للرئيسية</a>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="live-chat.js"></script>
+  <script src="expert.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14181F"/>
+      <stop offset="100%" stop-color="#283244"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="32" fill="url(#bg1)"/>
+  <circle cx="200" cy="148" r="62" fill="#E5E0D8"/>
+  <path d="M92 346 C92 264, 140 230, 200 230 C260 230, 308 264, 308 346 Z" fill="#FAF9F6"/>
+  <rect x="115" y="348" width="170" height="32" rx="16" fill="#C85A32"/>
+  <text x="200" y="369" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">بلال عمار</text>
+</svg>

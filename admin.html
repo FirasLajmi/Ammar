@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز القيادة والإدارة — AMMARS الكويت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container header-inner">
+      <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+        <a href="index.html" class="brand">
+          <img src="logo.svg" alt="AMMARS" class="brand-logo-img" />
+          <div>
+            <span class="brand-title" style="color:#FAF9F6;">AMMARS</span>
+            <span class="brand-sub" style="color:#cbd5e1;">مركز العمليات المباشر</span>
+          </div>
+        </a>
+        <span class="pill-copper" id="activeRoleLabel">غير مسجّل دخول</span>
+      </div>
+
+      <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+        <a href="index.html" class="btn btn-ghost btn-sm">معاينة الموقع ↗</a>
+        <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-sm">استعادة البيانات</button>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" hidden>تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:2rem;">
+    <div class="container">
+      <!-- Login Panel -->
+      <section id="loginPanel" class="panel" style="max-width:520px;margin:1.5rem auto;">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:1.1rem;">
+          <img src="logo.svg" alt="AMMARS" style="width:52px;height:52px;border-radius:14px;" />
+          <div>
+            <p class="eyebrow" style="margin:0;">بوابة الدخول السريع</p>
+            <h1 style="margin:0;font-size:1.55rem;">لوحة الخبراء والمدير العام</h1>
+          </div>
+        </div>
+
+        <div class="sub-panel" style="margin-bottom:1.1rem;">
+          <strong style="display:block;margin-bottom:0.35rem;">⚡ دخول سريع بضغطة واحدة:</strong>
+          <div class="quick-login-grid">
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickLoginAs('admin')">👑 المدير العام</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickLoginAs('hamdi')">👨‍🔧 حمدي عمار</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickLoginAs('bilel')">👨‍💻 بلال عمار</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickLoginAs('iskander')">🖥️ إسكندر</button>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <label class="field-label" for="loginRole">أو اختر الحساب يدوياً</label>
+          <select id="loginRole">
+            <option value="admin">المدير العام (صلاحية كاملة)</option>
+            <option value="hamdi">حمدي عمار — فني المسابح</option>
+            <option value="bilel">بلال عمار — فني التكييف</option>
+            <option value="iskander">إسكندر — فني الغسالات</option>
+          </select>
+
+          <label class="field-label" for="loginPassword">كلمة المرور (الافتراضية: ammar123)</label>
+          <input type="password" id="loginPassword" placeholder="ammar123" required />
+
+          <button type="submit" class="btn btn-accent full-width" style="margin-top:1rem;">دخول إلى لوحة التحكم</button>
+          <div id="loginError" style="color:#b91c1c;font-weight:800;margin-top:0.65rem;font-size:0.94rem;"></div>
+        </form>
+      </section>
+
+      <!-- Authenticated Console -->
+      <section id="consolePanel" hidden>
+        <div id="adminKpiGrid" class="kpi-grid"></div>
+
+        <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+          <button type="button" id="tabBtnInbox" class="tab-btn active" role="tab" aria-selected="true" data-tab="inbox" onclick="switchAdminTab('inbox')">
+            المحادثات المباشرة <span class="tab-badge" id="unreadMsgsCount" hidden>0</span>
+          </button>
+          <button type="button" id="tabBtnProfile" class="tab-btn" role="tab" aria-selected="false" data-tab="profile" onclick="switchAdminTab('profile')">
+            الملف الشخصي والأعمال
+          </button>
+          <button type="button" id="tabBtnBookings" class="tab-btn" role="tab" aria-selected="false" data-tab="bookings" onclick="switchAdminTab('bookings')">
+            سجل الحجوزات
+          </button>
+          <button type="button" id="tabBtnReviews" class="tab-btn" role="tab" aria-selected="false" data-tab="reviews" onclick="switchAdminTab('reviews')">
+            التقييمات والفريق
+          </button>
+        </div>
+
+        <!-- Tab 1: Live Split-Pane Inbox -->
+        <div id="panel-inbox" class="panel" style="padding:0;overflow:hidden;" data-tab-panel="inbox">
+          <div class="inbox-layout">
+            <aside class="inbox-sidebar">
+              <div class="inbox-sidebar-head">
+                <strong>الوارد المباشر</strong>
+                <span class="status-online"><i class="live-dot-sm"></i> حي</span>
+              </div>
+              <div id="inboxThreadList" class="inbox-list"></div>
+            </aside>
+            <div id="inboxActiveChatView" class="inbox-main"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Profile & Portfolio -->
+        <div id="panel-profile" class="panel" data-tab-panel="profile" hidden>
+          <div id="profileEditorContainer"></div>
+        </div>
+
+        <!-- Tab 3: Bookings -->
+        <div id="panel-bookings" class="panel" data-tab-panel="bookings" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.1rem;">
+            <h2 id="bookingsPanelTitle" style="margin:0;font-size:1.35rem;">سجل حجوزات المعاينة في الكويت</h2>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <input type="search" id="adminBookingSearch" placeholder="بحث بالاسم أو الهاتف أو المنطقة..." style="width:auto;min-width:230px;min-height:44px;" />
+              <select id="adminBookingFilter" style="width:auto;min-width:170px;min-height:44px;">
+                <option value="all">جميع الحالات</option>
+                <option value="جديد">جديد</option>
+                <option value="قيد المتابعة">قيد المتابعة</option>
+                <option value="مكتمل">مكتمل</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Add Phone Booking Bar -->
+          <form id="adminQuickBookingForm" class="sub-panel" style="margin-bottom:1.25rem;">
+            <strong style="display:block;margin-bottom:0.55rem;">+ تسجيل حجز هاتفي جديد سريع:</strong>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.55rem;align-items:end;">
+              <input type="text" id="admBookClient" placeholder="اسم العميل" required />
+              <input type="tel" id="admBookPhone" placeholder="رقم الهاتف" required />
+              <input type="text" id="admBookArea" placeholder="المنطقة بالكويت" required />
+              <input type="text" id="admBookService" placeholder="الخدمة المطلوبة" required />
+              <select id="admBookExpert">
+                <option value="hamdi">حمدي عمار</option>
+                <option value="bilel">بلال عمار</option>
+                <option value="iskander">إسكندر</option>
+              </select>
+              <button type="submit" class="btn btn-accent">إضافة الحجز</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المرجع</th>
+                  <th>العميل والهاتف</th>
+                  <th>الخبير</th>
+                  <th>المنطقة والخدمة</th>
+                  <th>الحالة</th>
+                  <th>الإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Reviews & Team -->
+        <div id="panel-reviews" class="panel" data-tab-panel="reviews" hidden>
+          <div class="grid-2" style="align-items:start;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+                <h2 style="margin:0;font-size:1.3rem;">إدارة تقييمات العملاء</h2>
+                <div id="adminReviewFilterWrap">
+                  <select id="adminReviewExpertFilter" style="width:auto;min-width:170px;min-height:44px;">
+                    <option value="all">جميع الخبراء</option>
+                    <option value="hamdi">حمدي عمار</option>
+                    <option value="bilel">بلال عمار</option>
+                    <option value="iskander">إسكندر</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Quick Add Client Review Form -->
+              <form id="adminQuickReviewForm" class="sub-panel" style="margin-bottom:1rem;">
+                <strong style="display:block;margin-bottom:0.5rem;">+ إضافة تقييم عميل جديد:</strong>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.5rem;">
+                  <input type="text" id="admRevClient" placeholder="اسم العميل" required />
+                  <input type="text" id="admRevArea" placeholder="المنطقة بالكويت" required />
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-bottom:0.5rem;">
+                  <select id="admRevExpert">
+                    <option value="hamdi">حمدي عمار</option>
+                    <option value="bilel">بلال عمار</option>
+                    <option value="iskander">إسكندر</option>
+                  </select>
+                  <select id="admRevRating">
+                    <option value="5">★★★★★ (5)</option>
+                    <option value="4">★★★★☆ (4)</option>
+                    <option value="3">★★★☆☆ (3)</option>
+                  </select>
+                  <input type="text" id="admRevService" placeholder="الخدمة" required />
+                </div>
+                <div style="display:flex;gap:0.5rem;">
+                  <input type="text" id="admRevComment" placeholder="نص التقييم أو ملاحظة العميل..." required style="flex:1;" />
+                  <button type="submit" class="btn btn-primary btn-sm">إضافة</button>
+                </div>
+              </form>
+
+              <div id="adminReviewsList"></div>
+            </div>
+            <div>
+              <h2 style="margin:0 0 0.85rem;font-size:1.3rem;">فريق الخبراء المعتمد وحالة التوفر</h2>
+              <div id="teamOverviewList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

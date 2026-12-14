@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMMARS — عمار تك برو | تصليح الغسالات وصيانة المسابح والتكييف في الكويت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span><i class="live-dot-sm"></i> فريق AMMARS متاح الآن للزيارات المنزلية في جميع محافظات الكويت</span>
+    <span>•</span>
+    <a href="#reviews">تقييمات العملاء (<span id="topbarRatingValue">5.0★</span>)</a>
+    <span>•</span>
+    <a href="admin.html">بوابة الإدارة والخبراء</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.svg" alt="AMMARS Logo" class="brand-logo-img" />
+        <div>
+          <span class="brand-title">AMMARS</span>
+          <span class="brand-sub">عمار تك برو • الكويت</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="#quick-help">اختر مشكلتك</a>
+        <a href="#services">الخدمات</a>
+        <a href="#experts">الخبراء</a>
+        <a href="#before-after">قبل وبعد</a>
+        <a href="#reviews">آراء العملاء</a>
+        <button type="button" class="btn btn-primary btn-sm js-open-booking">📅 احجز موعداً</button>
+        <a href="admin.html" class="nav-pill">الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">الكويت • تصليح غسالات الملابس • تنظيف وصيانة المسابح • التكييف</p>
+        <h1>نوصلك للبيت في الكويت ونصلّح غسالات الملابس وننظف ونصون المسابح وكل ما يخص التكييف بكل بساطة.</h1>
+        <p class="hero-sub">
+          خدمة واضحة ومباشرة بإشراف حمدي عمار، بلال عمار، وإسكندر — بدون تسجيل حساب أو تعقيد. اختر مشكلتك بضغطة زر أو تحدث معنا مباشرة الآن.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-accent btn-lg js-open-booking">📅 اطلب زيارة منزلية الآن</button>
+          <button type="button" class="btn btn-primary btn-lg js-live-chat" data-expert-id="hamdi">💬 تحدث مع خبير مباشرة</button>
+        </div>
+
+        <div class="trust-strip">
+          <div><strong>+420</strong><span>منزل وشركة بالكويت</span></div>
+          <div><strong>12 دقيقة</strong><span>متوسط سرعة الرد</span></div>
+          <div><strong>100%</strong><span>ضمان مكتوب على العمل</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+          <span class="pill-copper">فريق الخبراء المتاح</span>
+          <span class="status-online"><i class="live-dot-sm"></i> متصلون الآن</span>
+        </div>
+        <h2 style="margin:0 0 0.35rem;font-size:1.3rem;">اختر الخبير للتحدث معه فوراً</h2>
+        <p class="muted small" style="margin:0 0 1rem;">اضغط على زر "محادثة" بجانب أي خبير وسيرد عليك خلال دقائق.</p>
+        <div id="heroLiveExpertsList" class="dispatch-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Senior-Friendly One-Tap Problem Triage -->
+  <section id="quick-help" class="quick-help-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ابدأ من هنا بضغطة واحدة</p>
+          <h2>شنو المشكلة اللي تواجهك اليوم؟</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="speakArabicText('اختر المشكلة التي تواجهك اليوم بضغطة واحدة: تنظيف وصيانة المسابح، صيانة وغسيل التكييف وكل ما يخص التبريد، أو تصليح غسالات الملابس.')">🔊 استمع للخيارات</button>
+      </div>
+      <div id="quickHelpGrid" class="quick-help-grid"></div>
+    </div>
+  </section>
+
+  <section id="services" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">خدماتنا الميدانية في الكويت</p>
+          <h2>خدمات واضحة مع ضمان مكتوب</h2>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm js-open-booking">طلب استشارة مخصصة ←</button>
+      </div>
+      <div id="servicesGrid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <section id="experts" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">الفريق الهندسي</p>
+          <h2>خبراء AMMARS في الكويت</h2>
+        </div>
+        <div style="min-width:250px;">
+          <label class="field-label" for="areaFilterSelect" style="margin-top:0;">اختر محافظتك أو منطقتك:</label>
+          <select id="areaFilterSelect">
+            <option value="all">جميع مناطق الكويت</option>
+          </select>
+        </div>
+      </div>
+      <div id="expertsGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <section id="before-after" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">نتائج حقيقية من منازل وشركات الكويت</p>
+          <h2>أعمالنا المنفّذة — قبل وبعد</h2>
+        </div>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" data-work-filter="all">الكل</button>
+          <button type="button" class="filter-pill" data-work-filter="hamdi">حمدي عمار</button>
+          <button type="button" class="filter-pill" data-work-filter="bilel">بلال عمار</button>
+          <button type="button" class="filter-pill" data-work-filter="iskander">إسكندر</button>
+        </div>
+      </div>
+      <div id="beforeAfterGrid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">تجارب عملائنا في الكويت</p>
+          <h2>آراء وتقييمات العملاء</h2>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.45rem;">
+            <span class="rating-big" id="reviewsAvgScore">5.0</span>
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <div class="muted small" id="reviewsTotalCount">تقييمات موثّقة</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" data-review-filter="all">جميع التقييمات</button>
+            <button type="button" class="filter-pill" data-review-filter="hamdi">حمدي</button>
+            <button type="button" class="filter-pill" data-review-filter="bilel">بلال</button>
+            <button type="button" class="filter-pill" data-review-filter="iskander">إسكندر</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openReviewModal()">+ أضف تقييمك</button>
+        </div>
+      </div>
+
+      <div id="reviewsGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-alt">
+    <div class="container" style="max-width:880px;">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">إجابات واضحة وبسيطة</p>
+          <h2>الأسئلة الشائعة حول الخدمة والضمان</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>ما هي المناطق التي تغطونها في دولة الكويت؟</summary>
+          <p class="muted">نغطي جميع محافظات الكويت: العاصمة (مدينة الكويت)، حولي، السالمية، الفروانية، الجهراء، الأحمدي، ومبارك الكبير مع إمكانية الزيارة في نفس اليوم.</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل أحتاج إلى تسجيل حساب أو كلمة مرور للتواصل معكم؟</summary>
+          <p class="muted">لا أبداً. اضغط على زر "اسأل خبيراً الآن" في أسفل الشاشة أو زر "اطلب زيارة منزلية"، واكتب اسمك ورقم هاتفك فقط وسنتواصل معك فوراً.</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل يوجد ضمان على تصليح الغسالات وصيانة المسابح والتكييف؟</summary>
+          <p class="muted">نعم، جميع أعمالنا مشمولة بضمان مكتوب يصل إلى 12 شهراً، ونشرح لك طريقة الاستخدام خطوة بخطوة قبل مغادرة المنزل.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <img src="logo.svg" alt="AMMARS" class="brand-logo-img" />
+        <div>
+          <strong>AMMARS — عمار تك برو (الكويت)</strong>
+          <div class="muted small">ساعات العمل: يومياً من 9:00 صباحاً حتى 10:00 مساءً • جميع محافظات الكويت</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1.1rem;flex-wrap:wrap;font-size:0.95rem;font-weight:800;">
+        <a href="expert.html?id=hamdi">حمدي عمار</a>
+        <a href="expert.html?id=bilel">بلال عمار</a>
+        <a href="expert.html?id=iskander">إسكندر</a>
+        <a href="admin.html">لوحة الإدارة</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3-Step Guided Booking Wizard Modal -->
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:1.3rem;">📅 حجز موعد زيارة في الكويت</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeBookingModal()">✕ إغلاق</button>
+      </div>
+
+      <div class="wizard-steps" aria-label="خطوات الحجز">
+        <div class="wizard-step-pill active" data-wiz-pill="1">1. نوع الخدمة</div>
+        <div class="wizard-step-pill" data-wiz-pill="2">2. المنطقة</div>
+        <div class="wizard-step-pill" data-wiz-pill="3">3. الاسم والهاتف</div>
+      </div>
+
+      <form id="bookingForm">
+        <!-- Step 1 -->
+        <div data-wiz-step="1">
+          <p style="margin:0 0 0.5rem;font-weight:800;">اختر الخدمة المطلوبة بضغطة واحدة:</p>
+          <div id="wizardServiceTiles" class="choice-grid"></div>
+
+          <label class="field-label" for="bookingService">أو اكتب طلبك بكلماتك:</label>
+          <input type="text" id="bookingService" required placeholder="مثال: تقوية الواي فاي في البيت" />
+
+          <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" onclick="setBookingWizardStep(2)">التالي: اختيار المنطقة ←</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div data-wiz-step="2" hidden>
+          <p style="margin:0 0 0.5rem;font-weight:800;">اختر محافظتك أو منطقتك في الكويت:</p>
+          <div id="wizardAreaTiles" class="choice-grid"></div>
+
+          <div class="form-row-2" style="margin-top:0.5rem;">
+            <div>
+              <label class="field-label" for="bookingArea">المنطقة / القطعة</label>
+              <input type="text" id="bookingArea" required placeholder="مثال: السالمية / حولي" />
+            </div>
+            <div>
+              <label class="field-label" for="bookingExpertId">الخبير المختص</label>
+              <select id="bookingExpertId" data-expert-select required></select>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;display:flex;justify-content:space-between;gap:0.5rem;">
+            <button type="button" class="btn btn-ghost" onclick="setBookingWizardStep(1)">→ السابق</button>
+            <button type="button" class="btn btn-primary" onclick="setBookingWizardStep(3)">التالي: الاسم والهاتف ←</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div data-wiz-step="3" hidden>
+          <p style="margin:0 0 0.5rem;font-weight:800;">الخطوة الأخيرة: اكتب اسمك ورقم هاتفك لنتصل بك:</p>
+          <label class="field-label" for="bookingClientName">الاسم الكريم</label>
+          <input type="text" id="bookingClientName" required placeholder="مثال: بو عبدالله" />
+
+          <label class="field-label" for="bookingPhone">رقم الهاتف (الكويت)</label>
+          <input type="tel" id="bookingPhone" required placeholder="مثال: 97776655" />
+
+          <div style="margin-top:1.1rem;display:flex;justify-content:space-between;gap:0.5rem;">
+            <button type="button" class="btn btn-ghost" onclick="setBookingWizardStep(2)">→ السابق</button>
+            <button type="submit" class="btn btn-accent btn-lg" style="flex:1;">✓ تأكيد طلب الزيارة الآن</button>
+          </div>
+        </div>
+
+        <div id="bookingFeedback" class="feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="margin:0;">شارك تجربتك مع فريق AMMARS</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeReviewModal()">✕ إغلاق</button>
+      </div>
+      <form id="reviewForm">
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="revClientName">الاسم</label>
+            <input type="text" id="revClientName" required placeholder="مثال: مشاري الكندري" />
+          </div>
+          <div>
+            <label class="field-label" for="revArea">المنطقة في الكويت</label>
+            <input type="text" id="revArea" required placeholder="مثال: حولي" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="revExpertId">الخبير</label>
+            <select id="revExpertId" data-expert-select required></select>
+          </div>
+          <div>
+            <label class="field-label" for="revRating">التقييم</label>
+            <select id="revRating">
+              <option value="5">★★★★★ (5/5 ممتاز)</option>
+              <option value="4">★★★★☆ (4/5 جيد جداً)</option>
+              <option value="3">★★★☆☆ (3/5 جيد)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-label" for="revService">نوع الخدمة</label>
+        <input type="text" id="revService" required placeholder="مثال: تقوية شبكة الواي فاي" />
+
+        <label class="field-label" for="revComment">رأيك في الخدمة</label>
+        <textarea id="revComment" required placeholder="اكتب ملاحظتك حول جودة العمل والالتزام..."></textarea>
+
+        <button type="submit" class="btn btn-primary full-width" style="margin-top:0.95rem;">نشر التقييم</button>
+        <div id="reviewFeedback" class="feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="live-chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
