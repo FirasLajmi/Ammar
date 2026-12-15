@@ -1,0 +1,24 @@
+{
+ "name": "AMMARS — عمار تك برو",
+ "short_name": "AMMARS",
+ "description": "AMMARS عمار تك برو: خبراء في الكويت لتصليح غسالات الملابس، تنظيف وصيانة المسابح، وغسيل وصيانة التكييف. زيارة منزلية في نفس اليوم وضمان مكتوب. احجز أو اسأل خبيراً الآن.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#14181F",
+ "theme_color": "#14181F",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

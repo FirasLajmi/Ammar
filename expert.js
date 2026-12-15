@@ -3,6 +3,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const expertId = params.get("id") || "hamdi";
   const exp = getExpertById(expertId);
 
+  // Per-expert SEO: unique title, description, canonical, share tags and structured data
+  (function applyExpertSEO() {
+    const BASE = "https://YOUR-DOMAIN.com";
+    const url = `${BASE}/expert.html?id=${encodeURIComponent(exp.id)}`;
+    const title = `${exp.name} — ${exp.role} في الكويت | AMMARS`;
+    let desc = `${exp.name}: ${exp.role}. ${exp.years} سنوات خبرة في الكويت. ${exp.bio}`;
+    if (desc.length > 155) desc = desc.slice(0, 152).trim() + "…";
+    const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    document.title = title;
+    set('meta[name="description"]', "content", desc);
+    set('link[rel="canonical"]', "href", url);
+    set('link[hreflang="ar-KW"]', "href", url);
+    set('link[hreflang="x-default"]', "href", url);
+    set('meta[property="og:title"]', "content", title);
+    set('meta[property="og:description"]', "content", desc);
+    set('meta[property="og:url"]', "content", url);
+    set('meta[name="twitter:title"]', "content", title);
+    set('meta[name="twitter:description"]', "content", desc);
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": url + "#person",
+      name: exp.name,
+      jobTitle: exp.role,
+      description: exp.bio,
+      url,
+      worksFor: { "@type": "HomeAndConstructionBusiness", name: "AMMARS — عمار تك برو", url: BASE + "/" },
+      areaServed: (exp.areas || []).map((a) => ({ "@type": "AdministrativeArea", name: a })),
+      knowsAbout: exp.skills || []
+    });
+    document.head.appendChild(ld);
+  })();
+
   document.querySelectorAll(".nav-links a").forEach((link) => {
     if (link.getAttribute("href") === `expert.html?id=${exp.id}`) {
       link.classList.add("nav-pill");

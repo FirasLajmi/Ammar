@@ -4,7 +4,7 @@ const PORT = process.env.PORT || 3000;
 const ROOT = __dirname, DATA = path.join(ROOT, "data"), DB_FILE = path.join(DATA, "db.json");
 const K = { EXPERTS: "ammars_kw_experts_v4", THREADS: "ammars_kw_threads_v4", BOOKINGS: "ammars_kw_bookings_v4", REVIEWS: "ammars_kw_reviews_v4" };
 const SHARED = Object.values(K);
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
 
 fs.mkdirSync(DATA, { recursive: true });
 const hash = (pw, salt = crypto.randomBytes(16).toString("hex")) => salt + ":" + crypto.scryptSync(pw, salt, 32).toString("hex");
@@ -137,7 +137,7 @@ http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname).replace(/^\/+/, "") || "index.html";
     const file = path.join(ROOT, rel);
-    if (!file.startsWith(ROOT + path.sep) || /^(data|server\.js|node_modules)/.test(rel)) { res.writeHead(404); return res.end("Not found"); }
+    if (!file.startsWith(ROOT + path.sep) || /^(data|server\.js|set-domain\.js|node_modules)/.test(rel)) { res.writeHead(404); return res.end("Not found"); }
     fs.readFile(file, (e, buf) => {
       if (e) { res.writeHead(404); return res.end("Not found"); }
       res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-cache" });

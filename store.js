@@ -321,6 +321,8 @@ function authHeaders() {
 })();
 
 function pushRemote(key) {
+  // Profiles can only be saved by logged-in staff; visitors just keep the defaults in memory.
+  if (key === STORAGE_KEYS.EXPERTS && !authHeaders().Authorization) return;
   REMOTE.pending[key] = (REMOTE.pending[key] || 0) + 1;
   fetch("/api/db/" + key, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()), body: CACHE[key] })
     .then((r) => {
